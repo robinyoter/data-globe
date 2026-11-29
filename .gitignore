@@ -1,0 +1,7 @@
+node_modules
+dist
+# Download caches of the build scripts (re-created with --refresh)
+data-raw
+__pycache__/
+*.pyc
+.claude/

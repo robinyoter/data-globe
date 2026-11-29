@@ -1,0 +1,81 @@
+# Data Globe
+
+An interactive 3D globe of "where in the world" statistics. Each section is one dataset, one point per place: dot size is the number of records there, click a dot for the list.
+
+**Live site:** https://robinyoter.github.io/data-globe/
+
+| Section | What is on the map | Source |
+|---|---|---|
+| Nobel laureates | birthplaces, 1901–2026 | Nobel Prize API, Wikidata |
+| Public companies | HQs of the 1,000 largest public companies by trailing 12-month revenue | companiesmarketcap.com, Wikidata, Wikipedia |
+| Private companies | HQs of every private non-state company with revenue of $10B or more (161) | Wikipedia list, Forbes America's Largest Private Companies 2025 |
+| Best-selling authors | birthplaces of fiction authors with 100M+ copies sold | Wikipedia list, Wikidata |
+| Spotify artists | top 500 by all-time streams: birthplace (solo) or where formed (groups) | kworb.net, Wikidata |
+| Unicorn startups | HQs of the 500 most valuable private startups | CB Insights |
+| Richest universities | campus cities of the top 100 endowments | NACUBO and university reports |
+| Video game companies | HQs of the 50 largest by revenue | Wikipedia list |
+| Billionaires | city of residence of 3,350 of the 3,428 people on the Forbes 2026 list | Forbes |
+| Oscar winners | birthplaces of the acting and directing winners, 1929–2026 | Wikipedia, Wikidata |
+| Fields Medal & Turing Award | birthplaces of the laureates | Wikipedia, Wikidata |
+| Classical composers | birthplaces, Middle Ages to the late Romantic era | Wikipedia, Wikidata |
+
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#composers`.
+
+## Run it
+
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm run build   # static site in dist/
+```
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`).
+
+## Data
+
+The built datasets are in `public/data/*.json` (a list of places plus records that point at them). Each one is made by a Python script in `scripts/` (standard library only):
+
+```bash
+npm run data:nobel          # or: python -I scripts/build_nobel.py --refresh
+npm run data:companies
+npm run data:private
+npm run data:authors
+npm run data:artists
+npm run data:unicorns
+npm run data:universities
+npm run data:games
+npm run data:billionaires
+npm run data:oscars
+npm run data:fields-turing
+npm run data:composers
+```
+
+Scripts cache what they download in `data-raw/` (not in the repo; `--refresh` downloads again). Inputs that cannot be downloaded again are in `data-src/`: the companiesmarketcap.com revenue export and the university endowment table.
+
+### How places are found
+
+- **People** — place of birth (Wikidata P19), walked up its "located in" (P131) chain to the city, so Brooklyn becomes New York City and the 11th arrondissement becomes Paris. Anywhere in Greater London is London. Where Wikidata has no birthplace, the English Wikipedia infobox is used.
+- **Companies** — headquarters (Wikidata P159) rolled up the same way, with the Wikipedia infobox as fallback; for US companies on the Forbes list, the Forbes city.
+- **No country centroids.** A record is placed at a real city or not at all. Records with no known place are counted in the panel ("N more without a known birthplace") — mostly medieval composers whose birthplace is unknown. Billionaires for whom Forbes gives no city, or only a region, are left out.
+- Points of one country closer than 10 km are merged (Atherton into Palo Alto); cards still show each record's own town.
+- Every manual fix lives in its build script with the reason or source next to it (`OVERRIDES`, `PERSON_FIX`, `HQ_FIX`, `ROLLUP_FIX`, …): Wikidata giving a district, a hospital, a colony or a region; namesake towns; a listed company that is no longer private.
+
+## Structure
+
+```
+index.html                  page shell
+src/main.ts                 map, layer menu, hover and click
+src/layers/types.ts         what a layer gives the globe: points, filters, card, timeline
+src/layers/*.ts             one module per section
+src/map/basemap.ts          "paper atlas" style on OpenFreeMap vector tiles
+src/map/overlays.ts         data points, selection, dot sizes
+src/ui/*.ts                 panel, timeline, card, star background
+scripts/geo_common.py       shared helpers: Wikidata / Wikipedia access, place -> city, merging nearby points
+scripts/build_*.py          one data build per section
+```
+
+To add a section: write `scripts/build_<name>.py` that outputs `places[]` plus records with place indexes, a `src/layers/<name>.ts` implementing `Layer`, and one line in `LAYERS` in `src/main.ts`.
+
+## Credits
+
+Built with [MapLibre GL](https://maplibre.org/) and [OpenFreeMap](https://openfreemap.org/) tiles (© OpenMapTiles, © OpenStreetMap contributors). Data from the Nobel Prize API, Wikidata, Wikipedia, Wikimedia Commons (portraits), companiesmarketcap.com, Forbes, kworb.net, CB Insights and NACUBO; each section's sources are listed above.

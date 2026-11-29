@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Data Globe</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c4d3d8'/%3E%3Cpath d='M9 10c4-2 7 1 6 4s-5 3-4 7 5 3 6 6' fill='none' stroke='%23d95926' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div id="map" aria-label="Globe"></div>
+
+    <aside class="panel" id="panel" aria-label="Filters and statistics">
+      <header class="panel__head">
+        <div class="layers">
+          <button class="layers__btn" id="layers-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="layers" title="Sections">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3l7 3.8-7 3.8-7-3.8z M3 10.2l7 3.8 7-3.8 M3 13.6l7 3.8 7-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          </button>
+          <ul class="layers__menu" id="layers" role="menu" aria-label="Sections" hidden></ul>
+        </div>
+        <div class="panel__titles">
+          <h1 id="title">Data Globe</h1>
+          <p class="panel__sub" id="subtitle"></p>
+        </div>
+        <button class="icon-btn panel__toggle" id="panel-toggle" type="button" aria-expanded="true" aria-controls="panel-body" title="Collapse panel">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="panel__body" id="panel-body">
+        <div class="filters" id="filters"></div>
+
+        <section class="stats" aria-live="polite">
+          <div class="hero">
+            <span class="hero__num" id="stat-total">0</span>
+            <span class="hero__label" id="stat-total-label">laureates</span>
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="block__label" id="top-title">Countries</div>
+          <ol class="toplist" id="toplist"></ol>
+        </section>
+
+        <section class="legend" id="legend"></section>
+      </div>
+    </aside>
+
+    <aside class="card" id="card" hidden aria-label="Records at the selected place">
+      <header class="card__head">
+        <div>
+          <h2 id="card-title"></h2>
+          <p class="card__sub" id="card-sub"></p>
+        </div>
+        <button class="icon-btn" id="card-close" type="button" title="Close">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <ul class="card__list" id="card-list"></ul>
+    </aside>
+
+    <footer class="timeline" id="timeline" aria-label="Years">
+      <button class="play" id="play" type="button" title="Play through the years">
+        <svg class="play__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>
+        <svg class="pause__icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="timeline__main">
+        <div class="timeline__caption" id="range-caption"></div>
+        <div class="timeline__track">
+          <svg class="histogram" id="histogram" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input type="range" id="range-from" aria-label="From year" />
+          <input type="range" id="range-to" aria-label="To year" />
+        </div>
+        <div class="timeline__ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+    </footer>
+
+    <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

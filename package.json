@@ -1,0 +1,31 @@
+{
+  "name": "geo-globe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data:nobel": "python -I scripts/build_nobel.py",
+    "data:companies": "python -I scripts/build_companies.py",
+    "data:authors": "python -I scripts/build_authors.py",
+    "data:artists": "python -I scripts/build_artists.py",
+    "data:unicorns": "python -I scripts/build_unicorns.py",
+    "data:universities": "python -I scripts/build_universities.py",
+    "data:games": "python -I scripts/build_games.py",
+    "data:billionaires": "python -I scripts/build_billionaires.py",
+    "data:oscars": "python -I scripts/build_oscars.py",
+    "data:fields-turing": "python -I scripts/build_fields_turing.py",
+    "data:private": "python -I scripts/build_private.py",
+    "data:composers": "python -I scripts/build_composers.py"
+  },
+  "dependencies": {
+    "maplibre-gl": "^6.19.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
