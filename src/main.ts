@@ -19,6 +19,9 @@ import { createOscarsLayer } from './layers/oscars';
 import { createFieldsTuringLayer } from './layers/fieldsTuring';
 import { createPrivateLayer } from './layers/private';
 import { createComposersLayer } from './layers/composers';
+import { createUnescoLayer } from './layers/unesco';
+import { createSkyscrapersLayer } from './layers/skyscrapers';
+import { createMichelinLayer } from './layers/michelin';
 import { plural, type Layer, type LayerView } from './layers/types';
 import { createPanel } from './ui/panel';
 import { createTimeline } from './ui/timeline';
@@ -42,6 +45,9 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'oscars', tab: 'Oscar winners', color: '#c565b8', create: createOscarsLayer },
   { id: 'fields-turing', tab: 'Fields Medal & Turing Award', color: '#7c9a1c', create: createFieldsTuringLayer },
   { id: 'composers', tab: 'Classical composers', color: '#5a86cc', create: createComposersLayer },
+  { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },
+  { id: 'skyscrapers', tab: 'Tallest buildings', color: '#7083dc', create: createSkyscrapersLayer },
+  { id: 'michelin', tab: 'Three Michelin stars', color: '#d9506a', create: createMichelinLayer },
 ];
 
 const stars = $<HTMLCanvasElement>('stars');
@@ -65,7 +71,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');

@@ -18,7 +18,10 @@
     "data:oscars": "python -I scripts/build_oscars.py",
     "data:fields-turing": "python -I scripts/build_fields_turing.py",
     "data:private": "python -I scripts/build_private.py",
-    "data:composers": "python -I scripts/build_composers.py"
+    "data:composers": "python -I scripts/build_composers.py",
+    "data:unesco": "python -I scripts/build_unesco.py",
+    "data:skyscrapers": "python -I scripts/build_skyscrapers.py",
+    "data:michelin": "python -I scripts/build_michelin.py"
   },
   "dependencies": {
     "maplibre-gl": "^6.19.0"

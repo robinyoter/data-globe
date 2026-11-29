@@ -18,8 +18,11 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Oscar winners | birthplaces of the acting and directing winners, 1929–2026 | Wikipedia, Wikidata |
 | Fields Medal & Turing Award | birthplaces of the laureates | Wikipedia, Wikidata |
 | Classical composers | birthplaces, Middle Ages to the late Romantic era | Wikipedia, Wikidata |
+| UNESCO World Heritage | the 1,033 cultural and mixed (cultural & natural) sites; natural sites left out | UNESCO World Heritage List |
+| Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
+| Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#composers`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#composers`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -48,6 +51,9 @@ npm run data:billionaires
 npm run data:oscars
 npm run data:fields-turing
 npm run data:composers
+npm run data:unesco
+npm run data:skyscrapers
+npm run data:michelin
 ```
 
 Scripts cache what they download in `data-raw/` (not in the repo; `--refresh` downloads again). Inputs that cannot be downloaded again are in `data-src/`: the companiesmarketcap.com revenue export and the university endowment table.
@@ -55,6 +61,7 @@ Scripts cache what they download in `data-raw/` (not in the repo; `--refresh` do
 ### How places are found
 
 - **People** — place of birth (Wikidata P19), walked up its "located in" (P131) chain to the city, so Brooklyn becomes New York City and the 11th arrondissement becomes Paris. Anywhere in Greater London is London. Where Wikidata has no birthplace, the English Wikipedia infobox is used.
+- **Places, not people** — a UNESCO site sits at its own coordinates (a serial site at its most central component); buildings and restaurants at the city their table links, rolled up the same way (`scripts/city_links.py`).
 - **Companies** — headquarters (Wikidata P159) rolled up the same way, with the Wikipedia infobox as fallback; for US companies on the Forbes list, the Forbes city.
 - **No country centroids.** A record is placed at a real city or not at all. Records with no known place are counted in the panel ("N more without a known birthplace") — mostly medieval composers whose birthplace is unknown. Billionaires for whom Forbes gives no city, or only a region, are left out.
 - Points of one country closer than 10 km are merged (Atherton into Palo Alto); cards still show each record's own town.

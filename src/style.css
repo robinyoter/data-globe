@@ -448,6 +448,8 @@ button { font: inherit; color: inherit; }
   padding: 10px;
   border-radius: 9px;
 }
+/* a card row without a rank badge (UNESCO sites, restaurants) */
+.company--plain { grid-template-columns: 1fr; }
 .company__rank {
   display: grid;
   place-items: center;
