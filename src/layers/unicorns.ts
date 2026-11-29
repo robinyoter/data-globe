@@ -19,11 +19,12 @@ interface UnicornsData {
   unicorns: Unicorn[];
 }
 
-type Size = '100' | '250' | '500';
+type Size = '100' | '250' | '500' | 'all';
 const SIZES: { id: Size; label: string }[] = [
   { id: '100', label: 'Top 100' },
   { id: '250', label: 'Top 250' },
   { id: '500', label: 'Top 500' },
+  { id: 'all', label: 'All' },
 ];
 const INDUSTRY_LABEL: Record<string, string> = {
   'Consumer & Retail': 'Consumer',
@@ -41,7 +42,7 @@ export async function createUnicornsLayer(): Promise<Layer> {
   const data: UnicornsData = await res.json();
   const all = [...data.unicorns].sort((a, b) => a.r - b.r);
 
-  // Industry chips in order of how many top-500 unicorns each has.
+  // Industry chips in order of how many unicorns each has.
   const byInd = new Map<string, number>();
   for (const u of all) byInd.set(u.ind, (byInd.get(u.ind) ?? 0) + 1);
   const INDUSTRIES = [
@@ -52,10 +53,10 @@ export async function createUnicornsLayer(): Promise<Layer> {
   const years = all.map((u) => u.y).filter((y): y is number => y !== null);
   const min = Math.min(...years);
   const max = Math.max(...years);
-  const s = { from: min, to: max, size: String(Math.min(500, all.length)) as Size, ind: 'all' };
+  const s = { from: min, to: max, size: 'all' as Size, ind: 'all' };
   let byPlace = new Map<number, Unicorn[]>();
 
-  const kept = (u: Unicorn) => u.r <= Number(s.size) && (s.ind === 'all' || u.ind === s.ind);
+  const kept = (u: Unicorn) => (s.size === 'all' || u.r <= Number(s.size)) && (s.ind === 'all' || u.ind === s.ind);
   const yearOk = (u: Unicorn) => (u.y === null ? s.from === min && s.to === max : u.y >= s.from && u.y <= s.to);
 
   function row(u: Unicorn): string {

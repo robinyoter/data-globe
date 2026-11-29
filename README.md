@@ -11,7 +11,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Private companies | HQs of every private non-state company with revenue of $10B or more (161) | Wikipedia list, Forbes America's Largest Private Companies 2025 |
 | Best-selling authors | birthplaces of fiction authors with 100M+ copies sold | Wikipedia list, Wikidata |
 | Spotify artists | top 500 by all-time streams: birthplace (solo) or where formed (groups) | kworb.net, Wikidata |
-| Unicorn startups | HQs of the 500 most valuable private startups | CB Insights |
+| Unicorn startups | HQs of all 1,444 private startups valued at $1B+ on the CB Insights list | CB Insights |
 | Richest universities | campus cities of the top 100 endowments | NACUBO and university reports |
 | Video game companies | HQs of the 50 largest by revenue | Wikipedia list |
 | Billionaires | city of residence of 3,350 of the 3,428 people on the Forbes 2026 list | Forbes |
