@@ -19,6 +19,7 @@ import { createOscarsLayer } from './layers/oscars';
 import { createFieldsTuringLayer } from './layers/fieldsTuring';
 import { createPrivateLayer } from './layers/private';
 import { createComposersLayer } from './layers/composers';
+import { createChessLayer } from './layers/chess';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -45,6 +46,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'oscars', tab: 'Oscar winners', color: '#c565b8', create: createOscarsLayer },
   { id: 'fields-turing', tab: 'Fields Medal & Turing Award', color: '#7c9a1c', create: createFieldsTuringLayer },
   { id: 'composers', tab: 'Classical composers', color: '#5a86cc', create: createComposersLayer },
+  { id: 'chess', tab: 'Chess grandmasters', color: '#9a63d1', create: createChessLayer },
   { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },
   { id: 'skyscrapers', tab: 'Tallest buildings', color: '#7083dc', create: createSkyscrapersLayer },
   { id: 'michelin', tab: 'Three Michelin stars', color: '#d9506a', create: createMichelinLayer },
