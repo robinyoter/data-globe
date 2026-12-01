@@ -20,6 +20,8 @@ import { createFieldsTuringLayer } from './layers/fieldsTuring';
 import { createPrivateLayer } from './layers/private';
 import { createComposersLayer } from './layers/composers';
 import { createChessLayer } from './layers/chess';
+import { createPritzkerLayer } from './layers/pritzker';
+import { createCopleyLayer } from './layers/copley';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -45,6 +47,8 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'billionaires', tab: 'Billionaires', color: '#1fa3b5', create: createBillionairesLayer },
   { id: 'oscars', tab: 'Oscar winners', color: '#c565b8', create: createOscarsLayer },
   { id: 'fields-turing', tab: 'Fields Medal & Turing Award', color: '#7c9a1c', create: createFieldsTuringLayer },
+  { id: 'copley', tab: 'Copley Medal', color: '#ad8c24', create: createCopleyLayer },
+  { id: 'pritzker', tab: 'Pritzker Prize', color: '#d46f2e', create: createPritzkerLayer },
   { id: 'composers', tab: 'Classical composers', color: '#5a86cc', create: createComposersLayer },
   { id: 'chess', tab: 'Chess grandmasters', color: '#9a63d1', create: createChessLayer },
   { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },

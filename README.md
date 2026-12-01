@@ -17,13 +17,15 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Billionaires | city of residence of 3,350 of the 3,428 people on the Forbes 2026 list | Forbes |
 | Oscar winners | birthplaces of the acting and directing winners, 1929–2026 | Wikipedia, Wikidata |
 | Fields Medal & Turing Award | birthplaces of the laureates | Wikipedia, Wikidata |
+| Copley Medal | birthplaces of the Royal Society's Copley medallists, 1731–2026 | Wikipedia, Wikidata |
+| Pritzker Prize | birthplaces of the Pritzker Architecture Prize laureates, 1979–2026 | Wikipedia, Wikidata |
 | Classical composers | birthplaces, Middle Ages to the late Romantic era | Wikipedia, Wikidata |
 | Chess grandmasters | birthplaces of every FIDE grandmaster since 1950, plus the world champions | Wikipedia list (FIDE title applications), Wikidata |
 | UNESCO World Heritage | the 1,033 cultural and mixed (cultural & natural) sites; natural sites left out | UNESCO World Heritage List |
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -53,6 +55,8 @@ npm run data:oscars
 npm run data:fields-turing
 npm run data:composers
 npm run data:chess
+npm run data:copley
+npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers
 npm run data:michelin
@@ -81,6 +85,7 @@ src/map/basemap.ts          "paper atlas" style on OpenFreeMap vector tiles
 src/map/overlays.ts         data points, selection, dot sizes
 src/ui/*.ts                 panel, timeline, card, star background
 scripts/geo_common.py       shared helpers: Wikidata / Wikipedia access, place -> city, merging nearby points
+scripts/people_places.py    a person's birthplace: Wikidata, then the infobox; never a country or region
 scripts/build_*.py          one data build per section
 ```
 
