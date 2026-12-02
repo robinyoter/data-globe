@@ -27,6 +27,8 @@ import { createHospitalsLayer } from './layers/hospitals';
 import { createHIndexLayer } from './layers/hindex';
 import { createVisitorsLayer } from './layers/visitors';
 import { createMetroLayer } from './layers/metro';
+import { createStadiumsLayer } from './layers/stadiums';
+import { createMuseumsLayer } from './layers/museums';
 import { createYouTubersLayer } from './layers/youtubers';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
@@ -62,9 +64,11 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'composers', tab: 'Classical composers', color: '#5a86cc', create: createComposersLayer },
   { id: 'chess', tab: 'Chess grandmasters', color: '#9a63d1', create: createChessLayer },
   { id: 'visitors', tab: 'Most visited cities', color: '#d6662a', create: createVisitorsLayer },
+  { id: 'museums', tab: 'Most visited art museums', color: '#c7729f', create: createMuseumsLayer },
   { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },
   { id: 'skyscrapers', tab: 'Tallest buildings', color: '#7083dc', create: createSkyscrapersLayer },
   { id: 'metro', tab: 'Metro systems', color: '#4fa85a', create: createMetroLayer },
+  { id: 'stadiums', tab: 'Largest stadiums', color: '#00a8a9', create: createStadiumsLayer },
   { id: 'michelin', tab: 'Three Michelin stars', color: '#d9506a', create: createMichelinLayer },
 ];
 
@@ -89,7 +93,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Euromonitor, Mastercard, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Euromonitor, Mastercard, The Art Newspaper, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');

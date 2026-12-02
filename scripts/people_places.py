@@ -38,8 +38,9 @@ SELECT DISTINCT ?c WHERE {
 }
 """
 COUNTRY_QUERY = "SELECT DISTINCT ?c WHERE { VALUES ?top { wd:Q6256 wd:Q3624078 } ?c wdt:P279* ?top }"
-# Cities that Wikidata files as a region: Philadelphia (a consolidated city-county), Brussels.
-CITY_ANYWAY = {"Q1345", "Q240"}
+# Cities that Wikidata files as a region: Philadelphia (a consolidated city-county), Brussels,
+# Kaohsiung (a special municipality of Taiwan).
+CITY_ANYWAY = {"Q1345", "Q240", "Q181557"}
 # Regions by name, for those not under a region class: districts, provinces, Soviet republics, ...
 REGION_NAME = re.compile(r"\b(District|Province|Oblast|Region|County|Governorate|Prefecture|Voivodeship|Krai|Okrug|"
                          r"Raion|Rayon|Uyezd|Shire)$|Socialist Republic|^(Czechoslovakia|Soviet Union|Yugoslavia)$",
@@ -50,7 +51,8 @@ OVERSHOOT = re.compile(r"\b(District|Municipality|Governorate|Raion|Rayon|Urban|
                        re.I)
 # Display names: a municipality or parish named after its town is shown as the town.
 NAME_FIX = [(re.compile(r" (Municipality|Parish|Partido)$"), ""), (re.compile(r"^City of "), ""),
-            (re.compile(r"^Brussels-Capital Region$"), "Brussels"), (re.compile(r"-shi$"), "")]  # Ōita-shi
+            (re.compile(r"^Brussels-Capital Region$"), "Brussels"), (re.compile(r"-shi$"), ""),  # Ōita-shi
+            (re.compile(r"^Heroica Puebla de Zaragoza$"), "Puebla")]
 GREATER_LONDON = "Q23306"
 
 

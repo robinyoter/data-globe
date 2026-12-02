@@ -39,8 +39,6 @@ CITY_FIX: dict[str, str] = {
     "New Shuttle": "Saitama, Saitama",  # Ōmiya to Ina: all but two stations in Saitama city
     "Saitama Rapid Railway Line": "Kawaguchi, Saitama",  # 6 of 8 stations in Kawaguchi
 }
-# Cities Wikidata files only as a region (a special municipality of Taiwan): the city itself.
-CITY_ITSELF = {"Kaohsiung"}
 
 
 def drop_templates(s: str, names: list[str]) -> str:
@@ -159,9 +157,6 @@ def main() -> None:
     for r in rows:
         q = pages.get(r["city_title"])
         city = bp.settle(q)
-        if not city and r["city_title"] in CITY_ITSELF:
-            nd = bp.cities.nodes[q]
-            city = {"key": q, "name": nd["name"], "country": nd["cc"][0], "ll": nd["ll"]}
         if city and q in bp.cities.nodes and city["key"] != q and bp.cities.nodes[q]["ll"]:
             # The table links the city itself: keep it rather than the city it rolls up to
             # (Noida is not Delhi, Kawaguchi is not Saitama).

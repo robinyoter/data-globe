@@ -30,6 +30,8 @@
     "data:unesco": "python -I scripts/build_unesco.py",
     "data:skyscrapers": "python -I scripts/build_skyscrapers.py",
     "data:metro": "python -I scripts/build_metro.py",
+    "data:stadiums": "python -I scripts/build_stadiums.py",
+    "data:museums": "python -I scripts/build_museums.py",
     "data:michelin": "python -I scripts/build_michelin.py"
   },
   "dependencies": {

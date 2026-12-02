@@ -96,6 +96,25 @@ def cached(path: Path, refresh: bool, fetch):
     return data
 
 
+def page_items(titles: list[str], path: Path, refresh: bool) -> dict[str, str | None]:
+    """en.wikipedia titles -> Wikidata items, 50 titles a request, following redirects;
+    disambiguation pages and missing pages map to None. Cached in `path`."""
+    pages: dict[str, str | None] = json.loads(path.read_text(encoding="utf-8")) if path.exists() and not refresh else {}
+    todo = sorted({t for t in titles if t not in pages})
+    for n in range(0, len(todo), 50):
+        batch = todo[n: n + 50]
+        res = wp({"action": "query", "titles": "|".join(batch), "redirects": 1, "prop": "pageprops",
+                  "ppprop": "wikibase_item|disambiguation"}).get("query", {})
+        nrm = {x["from"]: x["to"] for x in res.get("normalized", [])}
+        red = {x["from"]: x["to"] for x in res.get("redirects", [])}
+        got = {x["title"]: x for x in res.get("pages", [])}
+        for t in batch:
+            pp = got.get(red.get(nrm.get(t, t), nrm.get(t, t)), {}).get("pageprops", {})
+            pages[t] = None if "disambiguation" in pp else pp.get("wikibase_item")
+        path.write_text(json.dumps(pages, ensure_ascii=False), encoding="utf-8")
+    return pages
+
+
 def qid(uri: str) -> str:
     return uri.rsplit("/", 1)[-1]
 
