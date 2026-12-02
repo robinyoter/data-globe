@@ -66,6 +66,8 @@ export async function createMetroLayer(): Promise<Layer> {
     color: '#2f7d3a',
     uiColor: '#4fa85a',
     places: data.places,
+    sizeScale: 1 / 3,
+    legendSizes: [10, 100, 500],
 
     timeline: {
       min,

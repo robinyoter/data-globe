@@ -42,6 +42,10 @@ export interface Layer {
   color: string; // dot color on the paper map
   uiColor: string; // same hue, step for the dark UI
   places: Place[];
+  /** Dot radius relative to other sections (metro: 1/3, its counts are km); default 1. */
+  sizeScale?: number;
+  /** The three counts shown in the size legend; default 1, 10, 50. */
+  legendSizes?: [number, number, number];
   timeline?: LayerTimeline;
   /** Render filter controls into `el`; call `changed` after any change. */
   mountFilters(el: HTMLElement, changed: () => void): void;

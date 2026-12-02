@@ -94,9 +94,10 @@ export function createPanel(tabs: { id: string; tab: string; color: string }[], 
 
   function renderLegend(layer: Layer) {
     // Sizes as drawn near the opening zoom, slightly enlarged so the key stays legible.
-    const r = (c: number) => radiusAt(2, c) * 1.25;
+    const k = (layer.sizeScale ?? 1) ** 2;
+    const r = (c: number) => radiusAt(2, c * k) * 1.25;
     let x = 4;
-    const circles = [1, 10, 50]
+    const circles = (layer.legendSizes ?? [1, 10, 50])
       .map((c) => {
         const rr = r(c);
         const cx = x + rr;

@@ -10,23 +10,24 @@ const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: 
 const NONE: FilterSpecification = ['==', ['get', 'place'], -1];
 
 /**
- * Circle radius = base + k * sqrt(count), so area tracks the number of records.
+ * Circle radius = base + k * sqrt(size), so area tracks the number of records. `size` is the
+ * count times the layer's sizeScale squared (metro: km, drawn at a third of the radius).
  * Interpolated between zoom 1 and zoom 5. One source of truth for the map layer,
  * click picking and the legend.
  */
 const R = { z1: { base: 1.6, k: 0.9 }, z5: { base: 2.4, k: 1.6 } };
 
-export function radiusAt(zoom: number, count: number): number {
+export function radiusAt(zoom: number, size: number): number {
   const t = Math.min(1, Math.max(0, (zoom - 1) / 4));
-  const s = Math.sqrt(count);
+  const s = Math.sqrt(size);
   return (R.z1.base + R.z1.k * s) * (1 - t) + (R.z5.base + R.z5.k * s) * t;
 }
 
 const radiusExpr = (extra = 0) =>
   [
     'interpolate', ['linear'], ['zoom'],
-    1, ['+', R.z1.base + extra, ['*', R.z1.k, ['sqrt', ['get', 'count']]]],
-    5, ['+', R.z5.base + extra, ['*', R.z5.k, ['sqrt', ['get', 'count']]]],
+    1, ['+', R.z1.base + extra, ['*', R.z1.k, ['sqrt', ['get', 'size']]]],
+    5, ['+', R.z5.base + extra, ['*', R.z5.k, ['sqrt', ['get', 'size']]]],
   ] as never;
 
 export function addOverlays(map: MlMap): void {
@@ -36,7 +37,7 @@ export function addOverlays(map: MlMap): void {
     id: 'places',
     type: 'circle',
     source: 'places',
-    layout: { 'circle-sort-key': ['-', 0, ['get', 'count']] },
+    layout: { 'circle-sort-key': ['-', 0, ['get', 'size']] },
     paint: {
       'circle-radius': radiusExpr(),
       'circle-color': MARK.dot,
@@ -64,13 +65,13 @@ export function addOverlays(map: MlMap): void {
     id: 'places-count',
     type: 'symbol',
     source: 'places',
-    filter: ['>=', ['get', 'count'], 30],
+    filter: ['>=', ['get', 'size'], 30], // big enough to hold the number
     layout: {
       'text-field': ['to-string', ['get', 'count']],
       'text-font': ['Noto Sans Bold'],
       'text-size': ['interpolate', ['linear'], ['zoom'], 1, 8, 5, 11],
       'text-allow-overlap': true,
-      'symbol-sort-key': ['-', 0, ['get', 'count']],
+      'symbol-sort-key': ['-', 0, ['get', 'size']],
     },
     paint: { 'text-color': '#ffffff' },
   });
@@ -80,7 +81,7 @@ export function addOverlays(map: MlMap): void {
     type: 'circle',
     source: 'places',
     paint: {
-      'circle-radius': ['+', 6, ['*', 1.2, ['sqrt', ['get', 'count']]]],
+      'circle-radius': ['+', 6, ['*', 1.2, ['sqrt', ['get', 'size']]]],
       'circle-color': '#000',
       'circle-opacity': 0,
       'circle-pitch-alignment': 'map',
@@ -88,8 +89,13 @@ export function addOverlays(map: MlMap): void {
   });
 }
 
-export function renderOverlays(map: MlMap, view: LayerView, color: string): void {
-  (map.getSource('places') as GeoJSONSource).setData(view.points);
+export function renderOverlays(map: MlMap, view: LayerView, color: string, sizeScale = 1): void {
+  const k = sizeScale * sizeScale;
+  const features = view.points.features.map((f) => ({
+    ...f,
+    properties: { ...f.properties, size: (f.properties?.count ?? 0) * k },
+  }));
+  (map.getSource('places') as GeoJSONSource).setData({ ...view.points, features });
   map.setPaintProperty('places', 'circle-color', color);
 }
 

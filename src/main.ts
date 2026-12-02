@@ -134,7 +134,7 @@ function refresh() {
   frame = window.setTimeout(() => {
     frame = 0;
     view = layer.view();
-    renderOverlays(map, view, layer.color);
+    renderOverlays(map, view, layer.color, layer.sizeScale);
     panel.renderStats(layer, view);
     if (layer.timeline) {
       const [from, to] = layer.timeline.range();
@@ -188,7 +188,7 @@ function pickPlace(point: { x: number; y: number }, features: { properties: Reco
     const idx = f.properties.place;
     const pl = layer.places[idx];
     const p = map.project([pl.lon, pl.lat]);
-    const r = radiusAt(zoom, f.properties.count);
+    const r = radiusAt(zoom, f.properties.size);
     const d = Math.hypot(p.x - point.x, p.y - point.y);
     const score = d <= r ? d / r - 1000 : d - r;
     if (score < bestScore) {
