@@ -29,6 +29,7 @@
     "data:pritzker": "python -I scripts/build_pritzker.py",
     "data:unesco": "python -I scripts/build_unesco.py",
     "data:skyscrapers": "python -I scripts/build_skyscrapers.py",
+    "data:metro": "python -I scripts/build_metro.py",
     "data:michelin": "python -I scripts/build_michelin.py"
   },
   "dependencies": {

@@ -28,9 +28,10 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Most visited cities | the 100 cities with the most international visitors (Euromonitor 2018; dot size is the visitors) | Wikipedia list (Euromonitor, Mastercard) |
 | UNESCO World Heritage | the 1,033 cultural and mixed (cultural & natural) sites; natural sites left out | UNESCO World Heritage List |
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
+| Metro systems | every metro system in service, by city; dot size is the number of stations, the timeline is the year it opened | Wikipedia list of metro systems |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#youtubers`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#youtubers`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#unesco`, `#skyscrapers`, `#metro`, `#michelin`.
 
 ## Run it
 
@@ -69,6 +70,7 @@ npm run data:youtubers
 npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers
+npm run data:metro
 npm run data:michelin
 ```
 

@@ -26,6 +26,7 @@ import { createBoxOfficeLayer } from './layers/boxoffice';
 import { createHospitalsLayer } from './layers/hospitals';
 import { createHIndexLayer } from './layers/hindex';
 import { createVisitorsLayer } from './layers/visitors';
+import { createMetroLayer } from './layers/metro';
 import { createYouTubersLayer } from './layers/youtubers';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
@@ -63,6 +64,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'visitors', tab: 'Most visited cities', color: '#d6662a', create: createVisitorsLayer },
   { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },
   { id: 'skyscrapers', tab: 'Tallest buildings', color: '#7083dc', create: createSkyscrapersLayer },
+  { id: 'metro', tab: 'Metro systems', color: '#4fa85a', create: createMetroLayer },
   { id: 'michelin', tab: 'Three Michelin stars', color: '#d9506a', create: createMichelinLayer },
 ];
 
