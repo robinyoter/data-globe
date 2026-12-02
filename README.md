@@ -16,6 +16,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Video game companies | HQs of the 50 largest by revenue | Wikipedia list |
 | Billionaires | city of residence of 3,350 of the 3,428 people on the Forbes 2026 list | Forbes |
 | Oscar winners | birthplaces of the acting and directing winners, 1929–2026 | Wikipedia, Wikidata |
+| Highest-grossing films | birthplaces of the directors of the 1,000 highest-grossing films worldwide | Box Office Mojo, Wikidata |
 | Fields Medal & Turing Award | birthplaces of the laureates | Wikipedia, Wikidata |
 | Copley Medal | birthplaces of the Royal Society's Copley medallists, 1731–2026 | Wikipedia, Wikidata |
 | Pritzker Prize | birthplaces of the Pritzker Architecture Prize laureates, 1979–2026 | Wikipedia, Wikidata |
@@ -25,7 +26,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -56,6 +57,7 @@ npm run data:fields-turing
 npm run data:composers
 npm run data:chess
 npm run data:copley
+npm run data:boxoffice
 npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers

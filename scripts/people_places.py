@@ -42,9 +42,10 @@ COUNTRY_QUERY = "SELECT DISTINCT ?c WHERE { VALUES ?top { wd:Q6256 wd:Q3624078 }
 CITY_ANYWAY = {"Q1345", "Q240"}
 # Regions by name, for those not under a region class: districts, provinces, Soviet republics, ...
 REGION_NAME = re.compile(r"\b(District|Province|Oblast|Region|County|Governorate|Prefecture|Voivodeship|Krai|Okrug|"
-                         r"Raion|Rayon|Uyezd|Shire)$|Socialist Republic|^(Czechoslovakia|Soviet Union|Yugoslavia)$")
+                         r"Raion|Rayon|Uyezd|Shire)$|Socialist Republic|^(Czechoslovakia|Soviet Union|Yugoslavia)$",
+                         re.I)  # "Raichur district"
 # The roll-up overshoots a village or town to its district or municipality: keep the place itself.
-OVERSHOOT = re.compile(r"\b(District|Municipality|Governorate|Raion|Rayon|Urban)$|^(Amt|Metropolis of|Canton of) ")
+OVERSHOOT = re.compile(r"\b(District|Municipality|Governorate|Raion|Rayon|Urban)$|^(Amt|Metropolis of|Canton of) ", re.I)
 # Display names: a municipality or parish named after its town is shown as the town.
 NAME_FIX = [(re.compile(r" (Municipality|Parish|Partido)$"), ""), (re.compile(r"^City of "), ""),
             (re.compile(r"^Brussels-Capital Region$"), "Brussels"), (re.compile(r"-shi$"), "")]  # Ōita-shi
@@ -66,10 +67,23 @@ class Birthplaces:
                                     lambda: [qid(x["c"]["value"]) for x in sparql(COUNTRY_QUERY)])) - self.cities.city_classes
 
     # ---- loading ----------------------------------------------------------------------------
-    def load(self, titles: list[str]) -> None:
+    def load(self, titles: list[str], items: dict[str, tuple[str, str, str | None]] | None = None) -> None:
+        """titles: English Wikipedia articles, looked up by title. items: people whose Wikidata item is
+        already known, key -> (name, item, English article or None) - a name may redirect to a duo's
+        article (Anthony Russo -> Russo brothers), so the item, not the title, decides."""
         self._resolve(titles)
-        qids = sorted({p["qid"] for p in self.pages.values() if p["qid"]})
-        for x in cached(self.raw / "wd_people.json", self.refresh, lambda: batched(PEOPLE_QUERY, qids, 100, "people")):
+        for key, (name, q, title) in (items or {}).items():
+            self.pages[key] = {"title": title or name, "qid": q, "no_article": not title}
+        keys = set(titles) | set(items or {})
+        qids = sorted({p["qid"] for k, p in self.pages.items() if k in keys and p["qid"]})
+        path = self.raw / "wd_people.json"
+        rows = json.loads(path.read_text(encoding="utf-8")) if path.exists() and not self.refresh else []
+        have = {qid(x["item"]["value"]) for x in rows}
+        todo = [q for q in qids if q not in have]
+        if todo:  # only the people not asked about before
+            rows += batched(PEOPLE_QUERY, todo, 100, "people")
+            path.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+        for x in rows:
             it = self.info.setdefault(qid(x["item"]["value"]), {"bp": None, "img": None, "born": None, "died": None, "sex": None})
             if "bp" in x and not it["bp"]:
                 it["bp"] = qid(x["bp"]["value"])
@@ -85,7 +99,8 @@ class Birthplaces:
 
         path = self.raw / "wiki_places.json"
         self.wiki = json.loads(path.read_text(encoding="utf-8")) if path.exists() and not self.refresh else {}
-        need = [t for t in titles if self.pages.get(t, {}).get("qid") and not self._from_wikidata(t)]
+        need = [t for t in sorted(keys) if self.pages.get(t, {}).get("qid") and not self.pages[t].get("no_article")
+                and not self._from_wikidata(t)]
         print(f"Wikipedia infobox for {len(need)} people without a Wikidata birthplace ...")
         for t in need:
             if t in self.wiki:
@@ -128,7 +143,8 @@ class Birthplaces:
         it = self.info.get(p["qid"] or "", {})
         return {"title": p["title"], "qid": p["qid"], "name": re.sub(r"\s*\(.*\)$", "", p["title"]),
                 "img": it.get("img"), "born": it.get("born"), "died": it.get("died"), "sex": it.get("sex"),
-                "wiki": ("https://en.wikipedia.org/wiki/" + p["title"].replace(" ", "_")) if p["qid"] else None}
+                "wiki": ("https://en.wikipedia.org/wiki/" + p["title"].replace(" ", "_"))
+                if p["qid"] and not p.get("no_article") else None}
 
     def city(self, title: str) -> dict | None:
         if title in self.person_fix:

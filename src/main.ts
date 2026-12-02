@@ -22,6 +22,7 @@ import { createComposersLayer } from './layers/composers';
 import { createChessLayer } from './layers/chess';
 import { createPritzkerLayer } from './layers/pritzker';
 import { createCopleyLayer } from './layers/copley';
+import { createBoxOfficeLayer } from './layers/boxoffice';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -46,6 +47,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'games', tab: 'Video game companies', color: '#e66767', create: createGamesLayer },
   { id: 'billionaires', tab: 'Billionaires', color: '#1fa3b5', create: createBillionairesLayer },
   { id: 'oscars', tab: 'Oscar winners', color: '#c565b8', create: createOscarsLayer },
+  { id: 'boxoffice', tab: 'Highest-grossing films', color: '#d9535b', create: createBoxOfficeLayer },
   { id: 'fields-turing', tab: 'Fields Medal & Turing Award', color: '#7c9a1c', create: createFieldsTuringLayer },
   { id: 'copley', tab: 'Copley Medal', color: '#ad8c24', create: createCopleyLayer },
   { id: 'pritzker', tab: 'Pritzker Prize', color: '#d46f2e', create: createPritzkerLayer },
@@ -77,7 +79,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');

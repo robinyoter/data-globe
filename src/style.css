@@ -193,6 +193,12 @@ button { font: inherit; color: inherit; }
 .person__link { color: var(--ink-2); font-size: 12.5px; text-decoration: none; margin-top: 2px; align-self: flex-start; }
 .person__link:hover { color: var(--ink); text-decoration: underline; }
 
+/* a director's films in the box-office card: rank, title and year, gross */
+.films { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 3px; font-size: 12.5px; }
+.films li { display: grid; grid-template-columns: 3.4em 1fr auto; gap: 6px; align-items: baseline; }
+.films__rank, .films__year { color: var(--muted); font-variant-numeric: tabular-nums; }
+.films__gross { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
 /* ---------------------------------------------------------------- timeline */
 
 .timeline {

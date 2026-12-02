@@ -21,6 +21,7 @@
     "data:composers": "python -I scripts/build_composers.py",
     "data:chess": "python -I scripts/build_chess.py",
     "data:copley": "python -I scripts/build_copley.py",
+    "data:boxoffice": "python -I scripts/build_boxoffice.py",
     "data:pritzker": "python -I scripts/build_pritzker.py",
     "data:unesco": "python -I scripts/build_unesco.py",
     "data:skyscrapers": "python -I scripts/build_skyscrapers.py",
