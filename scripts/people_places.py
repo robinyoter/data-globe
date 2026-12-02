@@ -45,7 +45,9 @@ REGION_NAME = re.compile(r"\b(District|Province|Oblast|Region|County|Governorate
                          r"Raion|Rayon|Uyezd|Shire)$|Socialist Republic|^(Czechoslovakia|Soviet Union|Yugoslavia)$",
                          re.I)  # "Raichur district"
 # The roll-up overshoots a village or town to its district or municipality: keep the place itself.
-OVERSHOOT = re.compile(r"\b(District|Municipality|Governorate|Raion|Rayon|Urban)$|^(Amt|Metropolis of|Canton of) ", re.I)
+# (and a city to its metropolitan area: "Bordeaux Métropole", Makati -> "Metro Manila")
+OVERSHOOT = re.compile(r"\b(District|Municipality|Governorate|Raion|Rayon|Urban|Métropole)$|^(Amt|Metropolis of|Canton of|Metro) ",
+                       re.I)
 # Display names: a municipality or parish named after its town is shown as the town.
 NAME_FIX = [(re.compile(r" (Municipality|Parish|Partido)$"), ""), (re.compile(r"^City of "), ""),
             (re.compile(r"^Brussels-Capital Region$"), "Brussels"), (re.compile(r"-shi$"), "")]  # Ōita-shi
