@@ -15,10 +15,22 @@ export function createPanel(tabs: { id: string; tab: string; color: string }[], 
         <span>${esc(t.tab)}</span><span class="layers__dot" aria-hidden="true"></span></button></li>`,
     )
     .join('');
+  // The menu ends above the attribution button in the bottom-left corner and scrolls inside.
+  const fitMenu = () => {
+    if (switcher.hidden) return;
+    const top = switcher.getBoundingClientRect().top;
+    const corner = document.querySelector('.maplibregl-ctrl-bottom-left .maplibregl-ctrl');
+    const floor = corner ? corner.getBoundingClientRect().top - 8 : window.innerHeight - 16;
+    switcher.style.maxHeight = `${Math.max(160, floor - top)}px`;
+  };
+  window.addEventListener('resize', fitMenu);
   const setOpen = (open: boolean) => {
     switcher.hidden = !open;
     menuBtn.setAttribute('aria-expanded', String(open));
-    if (open) switcher.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+    if (open) {
+      fitMenu();
+      switcher.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+    }
   };
   menuBtn.addEventListener('click', () => setOpen(switcher.hidden !== false));
   switcher.addEventListener('click', (e) => {

@@ -417,6 +417,11 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  /* max-height is set when it opens (src/ui/panel.ts): down to the attribution button */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 .layers__menu[hidden] { display: none; }
 .layers__menu button {
