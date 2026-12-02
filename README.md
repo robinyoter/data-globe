@@ -24,11 +24,12 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Pritzker Prize | birthplaces of the Pritzker Architecture Prize laureates, 1979–2026 | Wikipedia, Wikidata |
 | Classical composers | birthplaces, Middle Ages to the late Romantic era | Wikipedia, Wikidata |
 | Chess grandmasters | birthplaces of every FIDE grandmaster since 1950, plus the world champions | Wikipedia list (FIDE title applications), Wikidata |
+| Most visited cities | the 100 cities with the most international visitors (Euromonitor 2018; dot size is the visitors) | Wikipedia list (Euromonitor, Mastercard) |
 | UNESCO World Heritage | the 1,033 cultural and mixed (cultural & natural) sites; natural sites left out | UNESCO World Heritage List |
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -62,6 +63,7 @@ npm run data:copley
 npm run data:boxoffice
 npm run data:hospitals
 npm run data:hindex
+npm run data:visitors
 npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers

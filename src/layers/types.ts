@@ -47,6 +47,8 @@ export interface Layer {
   mountFilters(el: HTMLElement, changed: () => void): void;
   view(): LayerView;
   tooltipNames(place: number): string[];
+  /** The tooltip's count line, where it is not "N <records>" (most visited cities: the visitors). */
+  tooltipCount?(place: number): string;
   card(place: number): { sub: string; html: string };
 }
 

@@ -25,6 +25,7 @@ import { createCopleyLayer } from './layers/copley';
 import { createBoxOfficeLayer } from './layers/boxoffice';
 import { createHospitalsLayer } from './layers/hospitals';
 import { createHIndexLayer } from './layers/hindex';
+import { createVisitorsLayer } from './layers/visitors';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -57,6 +58,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'pritzker', tab: 'Pritzker Prize', color: '#d46f2e', create: createPritzkerLayer },
   { id: 'composers', tab: 'Classical composers', color: '#5a86cc', create: createComposersLayer },
   { id: 'chess', tab: 'Chess grandmasters', color: '#9a63d1', create: createChessLayer },
+  { id: 'visitors', tab: 'Most visited cities', color: '#d6662a', create: createVisitorsLayer },
   { id: 'unesco', tab: 'UNESCO World Heritage', color: '#14a089', create: createUnescoLayer },
   { id: 'skyscrapers', tab: 'Tallest buildings', color: '#7083dc', create: createSkyscrapersLayer },
   { id: 'michelin', tab: 'Three Michelin stars', color: '#d9506a', create: createMichelinLayer },
@@ -83,7 +85,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Euromonitor, Mastercard, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
@@ -201,7 +203,7 @@ map.on('mousemove', 'places-hit', (e: MapLayerMouseEvent) => {
   const p = layer.places[idx];
   const more = names.length > 3 ? ` and ${names.length - 3} more` : '';
   tooltip.innerHTML = `<strong>${esc(p.approx ? p.c : `${p.n}, ${p.c}`)}</strong>
-    <span>${fmt.format(names.length)} ${plural(names.length, layer.forms)}</span>
+    <span>${layer.tooltipCount ? esc(layer.tooltipCount(idx)) : `${fmt.format(names.length)} ${plural(names.length, layer.forms)}`}</span>
     <span class="muted">${names.slice(0, 3).map(esc).join(', ')}${more}</span>`;
   tooltip.hidden = false;
   const { x, y } = e.point;
