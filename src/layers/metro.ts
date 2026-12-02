@@ -1,5 +1,5 @@
-// Layer: the world's metro systems at their city. The dot size is the city's metro stations
-// (stations joined by a transfer count once), across all its systems.
+// Layer: the world's metro systems at their city. The dot size is the length of the city's
+// metro in km, across all its systems.
 
 import { esc } from '../ui/dom';
 import { plural, pointsFrom, type Forms, type Layer, type Place } from './types';
@@ -21,7 +21,8 @@ interface MetroData {
   systems: System[];
 }
 
-const FORMS: Forms = ['station', 'stations'];
+const FORMS: Forms = ['km', 'km'];
+const STATIONS: Forms = ['station', 'stations'];
 const SYSTEMS: Forms = ['system', 'systems'];
 const num = new Intl.NumberFormat('en-US');
 const one = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
@@ -30,7 +31,7 @@ export async function createMetroLayer(): Promise<Layer> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/metro.json`);
   if (!res.ok) throw new Error(`metro.json: HTTP ${res.status}`);
   const data: MetroData = await res.json();
-  const all = [...data.systems].sort((a, b) => b.st - a.st);
+  const all = [...data.systems].sort((a, b) => b.km - a.km);
   const min = Math.min(...all.map((m) => m.o));
   const max = Math.max(...all.map((m) => m.o));
 
@@ -45,7 +46,7 @@ export async function createMetroLayer(): Promise<Layer> {
     return `<li class="company company--plain">
         <div class="person__body">
           <div class="person__name">${esc(m.n)}</div>
-          <div class="person__where">${num.format(m.st)} ${plural(m.st, FORMS)} · ${one.format(m.km)} km · ${years}</div>
+          <div class="person__where">${one.format(m.km)} km · ${num.format(m.st)} ${plural(m.st, STATIONS)} · ${years}</div>
           ${m.rd ? `<div class="person__where">${one.format(m.rd)} million rides a year (${m.ry})</div>` : ''}
           <a class="person__link" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(m.w.replace(/ /g, '_')))}" target="_blank" rel="noopener">Wikipedia ↗</a>
         </div>
@@ -56,11 +57,11 @@ export async function createMetroLayer(): Promise<Layer> {
     id: 'metro',
     tab: 'Metro systems',
     title: 'Metro systems',
-    subtitle: `${all.length} systems in service · dot size is the number of stations`,
+    subtitle: `${all.length} systems in service · dot size is the length in km`,
     forms: FORMS,
     placeForms: ['city', 'cities'],
-    topTitle: 'Stations by country',
-    legend: 'metro stations in the city',
+    topTitle: 'Length by country, km',
+    legend: 'km of metro in the city',
     missingText: 'without a city',
     color: '#2f7d3a',
     uiColor: '#4fa85a',
@@ -91,14 +92,14 @@ export async function createMetroLayer(): Promise<Layer> {
       for (const m of all) {
         if (m.o < s.from || m.o > s.to) continue;
         if (m.p === null) {
-          missing += m.st;
+          missing += Math.round(m.km);
           continue;
         }
         const list = byPlace.get(m.p);
         if (list) list.push(m);
         else byPlace.set(m.p, [m]);
       }
-      const counts = new Map([...byPlace].map(([k, v]) => [k, stations(v)]));
+      const counts = new Map([...byPlace].map(([k, v]) => [k, Math.max(1, Math.round(km(v)))]));
       const onMap = [...counts.values()].reduce((a, b) => a + b, 0);
       return { ...pointsFrom(data.places, counts), counts, onMap, missing };
     },
@@ -107,14 +108,14 @@ export async function createMetroLayer(): Promise<Layer> {
     tooltipCount: (place) => {
       const list = byPlace.get(place) ?? [];
       const st = stations(list);
-      return `${num.format(st)} ${plural(st, FORMS)} · ${num.format(Math.round(km(list)))} km`;
+      return `${num.format(Math.round(km(list)))} km · ${num.format(st)} ${plural(st, STATIONS)}`;
     },
 
     card(place) {
       const list = byPlace.get(place) ?? [];
       const st = stations(list);
       return {
-        sub: `${list.length} ${plural(list.length, SYSTEMS)} · ${num.format(st)} ${plural(st, FORMS)} · ${num.format(Math.round(km(list)))} km`,
+        sub: `${list.length} ${plural(list.length, SYSTEMS)} · ${num.format(Math.round(km(list)))} km · ${num.format(st)} ${plural(st, STATIONS)}`,
         html: list.map(row).join(''),
       };
     },
