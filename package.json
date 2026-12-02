@@ -25,6 +25,7 @@
     "data:hospitals": "python -I scripts/build_hospitals.py",
     "data:hindex": "python -I scripts/build_hindex.py",
     "data:visitors": "python -I scripts/build_visitors.py",
+    "data:youtubers": "python -I scripts/build_youtubers.py",
     "data:pritzker": "python -I scripts/build_pritzker.py",
     "data:unesco": "python -I scripts/build_unesco.py",
     "data:skyscrapers": "python -I scripts/build_skyscrapers.py",

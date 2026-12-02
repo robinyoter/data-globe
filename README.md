@@ -11,6 +11,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Private companies | HQs of every private non-state company with revenue of $10B or more (161) | Wikipedia list, Forbes America's Largest Private Companies 2025 |
 | Best-selling authors | birthplaces of fiction authors with 100M+ copies sold | Wikipedia list, Wikidata |
 | Spotify artists | top 500 by all-time streams: birthplace (solo) or where formed (groups) | kworb.net, Wikidata |
+| YouTubers | birthplaces of the 380 most-subscribed YouTubers with a known birthplace: people with the occupation YouTuber, so no brand channels or music artists | Wikidata (subscriber counts, birthplaces) |
 | Unicorn startups | HQs of all 1,444 private startups valued at $1B+ on the CB Insights list | CB Insights |
 | Richest universities | campus cities of the top 100 endowments | NACUBO and university reports |
 | Universities by h-index | the 1,000 universities with the highest h-index, by city (systems such as the University of California System and schools inside a listed university left out) | OpenAlex |
@@ -29,7 +30,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#youtubers`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -64,6 +65,7 @@ npm run data:boxoffice
 npm run data:hospitals
 npm run data:hindex
 npm run data:visitors
+npm run data:youtubers
 npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers

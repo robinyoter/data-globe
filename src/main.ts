@@ -26,6 +26,7 @@ import { createBoxOfficeLayer } from './layers/boxoffice';
 import { createHospitalsLayer } from './layers/hospitals';
 import { createHIndexLayer } from './layers/hindex';
 import { createVisitorsLayer } from './layers/visitors';
+import { createYouTubersLayer } from './layers/youtubers';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -45,6 +46,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'private', tab: 'Private companies', color: '#b8743f', create: createPrivateLayer },
   { id: 'authors', tab: 'Best-selling authors', color: '#199e70', create: createAuthorsLayer },
   { id: 'artists', tab: 'Spotify artists', color: '#9085e9', create: createArtistsLayer },
+  { id: 'youtubers', tab: 'YouTubers', color: '#e0524c', create: createYouTubersLayer },
   { id: 'unicorns', tab: 'Unicorn startups', color: '#d55181', create: createUnicornsLayer },
   { id: 'universities', tab: 'Richest universities', color: '#c98500', create: createUniversitiesLayer },
   { id: 'hindex', tab: 'Universities by h-index', color: '#b07cc6', create: createHIndexLayer },
