@@ -24,6 +24,7 @@ import { createPritzkerLayer } from './layers/pritzker';
 import { createCopleyLayer } from './layers/copley';
 import { createBoxOfficeLayer } from './layers/boxoffice';
 import { createHospitalsLayer } from './layers/hospitals';
+import { createHIndexLayer } from './layers/hindex';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -45,6 +46,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'artists', tab: 'Spotify artists', color: '#9085e9', create: createArtistsLayer },
   { id: 'unicorns', tab: 'Unicorn startups', color: '#d55181', create: createUnicornsLayer },
   { id: 'universities', tab: 'Richest universities', color: '#c98500', create: createUniversitiesLayer },
+  { id: 'hindex', tab: 'Universities by h-index', color: '#b07cc6', create: createHIndexLayer },
   { id: 'games', tab: 'Video game companies', color: '#e66767', create: createGamesLayer },
   { id: 'hospitals', tab: "World's best hospitals", color: '#2a99c4', create: createHospitalsLayer },
   { id: 'billionaires', tab: 'Billionaires', color: '#1fa3b5', create: createBillionairesLayer },
@@ -81,7 +83,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');

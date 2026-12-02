@@ -13,6 +13,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Spotify artists | top 500 by all-time streams: birthplace (solo) or where formed (groups) | kworb.net, Wikidata |
 | Unicorn startups | HQs of all 1,444 private startups valued at $1B+ on the CB Insights list | CB Insights |
 | Richest universities | campus cities of the top 100 endowments | NACUBO and university reports |
+| Universities by h-index | the 1,000 universities with the highest h-index, by city (systems such as the University of California System and schools inside a listed university left out) | OpenAlex |
 | Video game companies | HQs of the 50 largest by revenue | Wikipedia list |
 | World's best hospitals | the global top 250 of Newsweek's World's Best Hospitals 2026, by city | Newsweek & Statista |
 | Billionaires | city of residence of 3,350 of the 3,428 people on the Forbes 2026 list | Forbes |
@@ -27,7 +28,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#unesco`, `#skyscrapers`, `#michelin`.
 
 ## Run it
 
@@ -60,6 +61,7 @@ npm run data:chess
 npm run data:copley
 npm run data:boxoffice
 npm run data:hospitals
+npm run data:hindex
 npm run data:pritzker
 npm run data:unesco
 npm run data:skyscrapers
