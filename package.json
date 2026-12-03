@@ -33,6 +33,10 @@
     "data:metro": "python -I scripts/build_metro.py",
     "data:stadiums": "python -I scripts/build_stadiums.py",
     "data:museums": "python -I scripts/build_museums.py",
+    "data:famous": "python -I scripts/build_famous.py",
+    "data:astronauts": "python -I scripts/build_astronauts.py",
+    "data:parks": "python -I scripts/build_parks.py",
+    "data:teams": "python -I scripts/build_teams.py",
     "data:michelin": "python -I scripts/build_michelin.py"
   },
   "dependencies": {

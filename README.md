@@ -7,6 +7,7 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Section | What is on the map | Source |
 |---|---|---|
 | Nobel laureates | birthplaces, 1901–2026 | Nobel Prize API, Wikidata |
+| Most famous people | birthplaces of the 1,000 most famous people in history by Pantheon's Historical Popularity Index (MIT, 2025) whose birth city is known, with Known for and Top 100 / 500 / 1,000 filters | Pantheon (pantheon.world), Wikidata |
 | Public companies | HQs of the 1,000 largest public companies by trailing 12-month revenue | companiesmarketcap.com, Wikidata, Wikipedia |
 | Private companies | HQs of every private non-state company with revenue of $10B or more (161) | Wikipedia list, Forbes America's Largest Private Companies 2025 |
 | Best-selling authors | birthplaces of fiction authors with 100M+ copies sold | Wikipedia list, Wikidata |
@@ -26,15 +27,18 @@ An interactive 3D globe of "where in the world" statistics. Each section is one 
 | Pritzker Prize | birthplaces of the Pritzker Architecture Prize laureates, 1979–2026 | Wikipedia, Wikidata |
 | Classical composers | birthplaces, Middle Ages to the late Romantic era | Wikipedia, Wikidata |
 | Chess grandmasters | birthplaces of every FIDE grandmaster since 1950, plus the world champions | Wikipedia list (FIDE title applications), Wikidata |
+| Astronauts | birthplaces of everyone who has crossed 100 km, from Gagarin on, with a timeline of first flights and a Women / Men filter | Wikipedia list of space travelers, Wikidata |
 | Most visited cities | the 100 cities with the most international visitors (Euromonitor 2018; dot size is the visitors) | Wikipedia list (Euromonitor, Mastercard) |
 | UNESCO World Heritage | the 1,033 cultural and mixed (cultural & natural) sites; natural sites left out | UNESCO World Heritage List |
 | Tallest buildings | the 98 completed buildings of 350 m and taller, by city | Wikipedia list (CTBUH data) |
 | Most visited art museums | the 100 art museums with the most visitors in 2025 (The Art Newspaper), by city | Wikipedia list (The Art Newspaper) |
+| Theme parks | the most-visited amusement and theme parks in 2024 (TEA / AECOM: the world top 25 and each region's top 10–20), by town; dot size is millions of visits | Wikipedia list of amusement park rankings (TEA / AECOM) |
 | Metro systems | every metro system in service, by city; dot size is the length in km, the timeline is the year it opened | Wikipedia list of metro systems |
 | Largest stadiums | the 500 stadiums with the most seats (40,000+), by city, with a sport filter | Wikipedia list of stadiums by capacity |
+| Most valuable teams | Forbes' 50 most valuable sports teams (2025) and 30 most valuable soccer clubs (2026), at the town of their home venue; dot size is team value, with a league filter | Wikipedia lists of Forbes valuations, Wikidata (venues) |
 | Three Michelin stars | restaurants holding three stars, by city | Wikipedia list |
 
-Link straight to a section with its hash: `#nobel`, `#companies`, `#private`, `#authors`, `#artists`, `#youtubers`, `#ph`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#visitors`, `#museums`, `#unesco`, `#skyscrapers`, `#metro`, `#stadiums`, `#michelin`.
+Link straight to a section with its hash: `#nobel`, `#famous`, `#companies`, `#private`, `#authors`, `#artists`, `#youtubers`, `#ph`, `#unicorns`, `#universities`, `#hindex`, `#games`, `#hospitals`, `#billionaires`, `#oscars`, `#boxoffice`, `#fields-turing`, `#copley`, `#pritzker`, `#composers`, `#chess`, `#astronauts`, `#visitors`, `#museums`, `#parks`, `#unesco`, `#skyscrapers`, `#metro`, `#stadiums`, `#teams`, `#michelin`.
 
 ## Run it
 
@@ -78,6 +82,10 @@ npm run data:metro
 npm run data:stadiums
 npm run data:museums
 npm run data:michelin
+npm run data:famous
+npm run data:astronauts
+npm run data:parks
+npm run data:teams
 ```
 
 Scripts cache what they download in `data-raw/` (not in the repo; `--refresh` downloads again). Inputs that cannot be downloaded again are in `data-src/`: the companiesmarketcap.com revenue export and the university endowment table.
