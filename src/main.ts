@@ -30,6 +30,7 @@ import { createMetroLayer } from './layers/metro';
 import { createStadiumsLayer } from './layers/stadiums';
 import { createMuseumsLayer } from './layers/museums';
 import { createYouTubersLayer } from './layers/youtubers';
+import { createPhLayer } from './layers/ph';
 import { createUnescoLayer } from './layers/unesco';
 import { createSkyscrapersLayer } from './layers/skyscrapers';
 import { createMichelinLayer } from './layers/michelin';
@@ -50,6 +51,7 @@ const LAYERS: { id: string; tab: string; color: string; create: () => Promise<La
   { id: 'authors', tab: 'Best-selling authors', color: '#199e70', create: createAuthorsLayer },
   { id: 'artists', tab: 'Spotify artists', color: '#9085e9', create: createArtistsLayer },
   { id: 'youtubers', tab: 'YouTubers', color: '#e0524c', create: createYouTubersLayer },
+  { id: 'ph', tab: 'Pornhub performers', color: '#d67308', create: createPhLayer },
   { id: 'unicorns', tab: 'Unicorn startups', color: '#d55181', create: createUnicornsLayer },
   { id: 'universities', tab: 'Richest universities', color: '#c98500', create: createUniversitiesLayer },
   { id: 'hindex', tab: 'Universities by h-index', color: '#b07cc6', create: createHIndexLayer },
@@ -93,7 +95,7 @@ const map = new MlMap({
 if (!narrow) map.setPadding({ left: 340, right: 0, top: 0, bottom: 90 });
 if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
 map.addControl(
-  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Euromonitor, Mastercard, The Art Newspaper, Wikipedia, Wikidata, Wikimedia Commons' }),
+  new AttributionControl({ compact: true, customAttribution: 'Data: Nobel Prize API, UNESCO, CTBUH, companiesmarketcap.com, Forbes, kworb.net, CB Insights, NACUBO, Box Office Mojo, Newsweek & Statista, OpenAlex, Euromonitor, Mastercard, The Art Newspaper, Pornhub, Wikipedia, Wikidata, Wikimedia Commons' }),
   'bottom-left',
 );
 map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
